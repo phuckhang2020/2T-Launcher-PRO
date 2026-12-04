@@ -13,24 +13,24 @@ const defaults = {
 const defaultCategories = ['SAP', 'Excel', 'Outlook', 'File Management', 'Power BI', 'Utility'];
 const translations = {
 	vi: {
-		workspace: 'Workspace', notice: 'THÔNG BÁO', noticeTitle: 'Thông báo', categories: 'DANH MỤC', manageCategories: 'Quản lý danh mục', addItem: 'Thêm mục', addFilesFoldersAHK: 'Thêm Tệp/Thư mục/AHK',
+		checkNewVersion: 'Kiểm tra phiên bản mới', checkingUpdates: 'Đang kiểm tra…', updateAvailableShort: 'Có bản mới', updateAction: 'Cập nhật', whatsNew: 'Có gì mới', whatsNewIn: 'Có gì mới trong', updateNow: 'Cập nhật ngay', later: 'Để sau', close: 'Đóng', downloading: 'Đang tải bản cập nhật', restartingForUpdate: 'Đang cài đặt và khởi động lại…', updateInstallFailed: 'Không thể cập nhật', updatedTo: 'Đã cập nhật lên', noReleaseNotes: 'Bản phát hành này chưa có ghi chú.', applyOnSave: 'Đã khôi phục mặc định trong biểu mẫu. Nhấn Lưu cài đặt để áp dụng.', switchLanguage: 'Switch to English', currentVersionLabel: 'đang dùng', workspace: 'Workspace', notice: 'THÔNG BÁO', noticeTitle: 'Thông báo', categories: 'DANH MỤC', manageCategories: 'Quản lý danh mục', addItem: 'Thêm mục', itemLocation: 'File, thư mục hoặc link', itemLocationPlaceholder: 'Dán URL http(s) hoặc chọn đường dẫn', multiSelectOn: 'Bật chọn nhiều mục', multiSelectOff: 'Tắt chọn nhiều mục',
 		nameDescription: 'TÊN / MÔ TẢ', category: 'DANH MỤC', path: 'ĐƯỜNG DẪN', actions: 'THAO TÁC', all: 'Tất cả', items: 'Các mục', searchPlaceholder: 'Tìm theo tên hoặc mô tả...',
 		history: 'Lịch sử', ahkIdle: 'AHK sẵn sàng', memory: 'Memory', preferences: 'TÙY CHỈNH ỨNG DỤNG', settings: 'Cài đặt', settingsSubtitle: 'Tùy chỉnh cách mở ứng dụng và giao diện.', open: 'Mở', edit: 'Sửa', delete: 'Xóa', addAction: 'Thêm', editAction: 'Sửa', deleteAction: 'Xóa', runAction: 'Chạy',
 		appHotkey: 'Phím tắt mở ứng dụng', desktopHotkeyHelp: 'Thiết lập tổ hợp phím trên shortcut Desktop.', keyCombination: 'Tổ hợp phím', appearance: 'Màu sắc giao diện', accentHelp: 'Chọn màu nhấn cho điều hướng và thao tác.',
 		chooseAccent: 'Chọn màu giao diện', default: 'Mặc định', blue: 'Xanh', orange: 'Cam sáng', defaultScriptFolder: 'Thư mục script mặc định', defaultScriptFolderHelp: 'Thư mục mở sẵn khi thêm file.', scriptFolderPath: 'Đường dẫn thư mục script', browse: 'Duyệt',
 		ahkHelp: 'Chọn executable để chạy script AHK.', ahkExecutablePath: 'Đường dẫn AutoHotkey executable', chooseAhk: 'Chọn AHK', categoryDisplay: 'Hiển thị danh mục', categoryDisplayHelp: 'Chọn kiểu điều hướng danh mục.', displayMode: 'Kiểu hiển thị', paneMode: 'Pane bên trái', dropdownMode: 'Danh sách thả xuống',
-		language: 'Ngôn ngữ', languageHelp: 'Ngôn ngữ hiển thị của ứng dụng.', appLanguage: 'Ngôn ngữ ứng dụng', resetApp: 'Đặt lại ứng dụng', resetHelp: 'Khôi phục cài đặt mặc định. Mục và danh mục không bị xóa.', resetSettings: 'Đặt lại cài đặt', confirmResetSettings: 'Khôi phục cài đặt mặc định? Danh sách script và dữ liệu sẽ được giữ nguyên.', appDetails: 'Chi tiết ứng dụng', updateNotChecked: 'Chưa kiểm tra bản cập nhật', checkUpdates: 'Kiểm tra cập nhật', openRelease: 'Mở bản phát hành', saveSettings: 'Lưu cài đặt',
+		resetApp: 'Đặt lại ứng dụng', resetHelp: 'Khôi phục cài đặt mặc định. Mục và danh mục không bị xóa.', resetSettings: 'Đặt lại cài đặt', confirmResetSettings: 'Khôi phục cài đặt mặc định? Danh sách script và dữ liệu sẽ được giữ nguyên.', saveSettings: 'Lưu cài đặt',
 		itemName: 'Tên mục', description: 'Mô tả', fileOrFolder: 'File hoặc thư mục', file: 'File', folder: 'Thư mục', cancel: 'Huỷ', save: 'Lưu', restoreDefaults: 'Khôi phục', categoryName: 'Tên danh mục mới', add: 'Thêm', activity: 'HOẠT ĐỘNG', timeFrame: 'Khoảng thời gian', last24h: '24 giờ qua', last7d: '7 ngày qua', last30d: '30 ngày qua', allTime: 'Tất cả',
 		ahkRunning: 'AHK đang chạy', ahkPaused: 'AHK tạm dừng', ahkError: 'AHK lỗi', ahkNotReady: 'AHK chưa sẵn sàng', ahkNotReadyTitle: 'AutoHotkey chưa sẵn sàng', ahkNotReadyHelp: 'Để chạy script AHK, hãy tải AutoHotkey mới nhất từ trang chủ rồi chọn file executable trong Cài đặt.', downloadAhk: 'Tải AutoHotkey', pause: 'Tạm dừng', resume: 'Tiếp tục', noHistory: 'Chưa có hoạt động trong khoảng thời gian này.', latestVersion: 'Bạn đang dùng phiên bản mới nhất', updateAvailable: 'Đã có phiên bản mới', updateFailed: 'Không thể kiểm tra cập nhật', settingsSaved: 'Đã lưu cài đặt.', selectItem: 'Chọn mục', selectAllItems: 'Chọn tất cả mục đang hiển thị', deleteSelectedItems: 'Xóa mục đã chọn', deleteSelectedCategories: 'Xóa danh mục đã chọn', selectAllCategories: 'Chọn tất cả danh mục', protectedAllCategory: 'Không thể xóa', selectedCount: 'đã chọn', confirmDeleteItems: 'Xóa các mục đã chọn khỏi danh sách? File gốc sẽ không bị xóa.', confirmDeleteCategories: 'Xóa các danh mục đã chọn?', doubleClickToRun: 'Nhấp đúp để chạy/mở',
 	},
 	en: {
-		workspace: 'Workspace', notice: 'NOTICE', noticeTitle: 'Notice', categories: 'CATEGORIES', manageCategories: 'Manage categories', addItem: 'Add item', addFilesFoldersAHK: 'Add File/Folder/AHK',
+		checkNewVersion: 'Check for new version', checkingUpdates: 'Checking…', updateAvailableShort: 'New version', updateAction: 'Update', whatsNew: "What's new", whatsNewIn: "What's new in", updateNow: 'Update now', later: 'Later', close: 'Close', downloading: 'Downloading update', restartingForUpdate: 'Installing and restarting…', updateInstallFailed: 'Could not update', updatedTo: 'Updated to', noReleaseNotes: 'This release has no notes yet.', applyOnSave: 'Defaults restored in the form. Press Save settings to apply.', switchLanguage: 'Chuyển sang tiếng Việt', currentVersionLabel: 'current', workspace: 'Workspace', notice: 'NOTICE', noticeTitle: 'Notice', categories: 'CATEGORIES', manageCategories: 'Manage categories', addItem: 'Add item', itemLocation: 'File, folder, or link', itemLocationPlaceholder: 'Paste an HTTP(S) URL or choose a path', multiSelectOn: 'Enable multi-select', multiSelectOff: 'Disable multi-select',
 		nameDescription: 'NAME / DESCRIPTION', category: 'CATEGORY', path: 'PATH', actions: 'ACTIONS', all: 'All', items: 'Items', searchPlaceholder: 'Search by name or description...',
 		history: 'History', ahkIdle: 'AHK ready', memory: 'Memory', preferences: 'PREFERENCES', settings: 'Settings', settingsSubtitle: 'Configure app launch and appearance.', open: 'Open', edit: 'Edit', delete: 'Delete', addAction: 'Added', editAction: 'Edited', deleteAction: 'Removed', runAction: 'Opened/ran',
 		appHotkey: 'Application shortcut', desktopHotkeyHelp: 'Set the keyboard shortcut on the Desktop link.', keyCombination: 'Key combination', appearance: 'Appearance', accentHelp: 'Choose the accent used for navigation and actions.',
 		chooseAccent: 'Choose accent color', default: 'Default', blue: 'Blue', orange: 'Orange', defaultScriptFolder: 'Default script folder', defaultScriptFolderHelp: 'Folder opened when adding a file.', scriptFolderPath: 'Script folder path', browse: 'Browse',
 		ahkHelp: 'Select the executable used to run AHK scripts.', ahkExecutablePath: 'AutoHotkey executable path', chooseAhk: 'Select AHK', categoryDisplay: 'Category display', categoryDisplayHelp: 'Choose how category navigation is shown.', displayMode: 'Display mode', paneMode: 'Left pane', dropdownMode: 'Dropdown list',
-		language: 'Language', languageHelp: 'Application display language.', appLanguage: 'Application language', resetApp: 'Reset application', resetHelp: 'Restore default settings. Items and categories are kept.', resetSettings: 'Reset settings', confirmResetSettings: 'Restore default settings? Your scripts and data will be kept.', appDetails: 'App details', updateNotChecked: 'Updates have not been checked', checkUpdates: 'Check for updates', openRelease: 'View release', saveSettings: 'Save settings',
+		resetApp: 'Reset application', resetHelp: 'Restore default settings. Items and categories are kept.', resetSettings: 'Reset settings', confirmResetSettings: 'Restore default settings? Your scripts and data will be kept.', saveSettings: 'Save settings',
 		itemName: 'Item name', description: 'Description', fileOrFolder: 'File or folder', file: 'File', folder: 'Folder', cancel: 'Cancel', save: 'Save', restoreDefaults: 'Restore', categoryName: 'New category name', add: 'Add', activity: 'ACTIVITY', timeFrame: 'Time frame', last24h: 'Last 24 hours', last7d: 'Last 7 days', last30d: 'Last 30 days', allTime: 'All time',
 		ahkRunning: 'AHK running', ahkPaused: 'AHK paused', ahkError: 'AHK error', ahkNotReady: 'AHK not ready', ahkNotReadyTitle: 'AutoHotkey is not ready', ahkNotReadyHelp: 'To run an AHK script, download the latest AutoHotkey release from its homepage, then select the executable in Settings.', downloadAhk: 'Download AutoHotkey', pause: 'Pause', resume: 'Resume', noHistory: 'No activity in this time frame.', latestVersion: 'You are using the latest version', updateAvailable: 'A new version is available', updateFailed: 'Could not check for updates', settingsSaved: 'Settings saved.', selectItem: 'Select item', selectAllItems: 'Select all visible items', deleteSelectedItems: 'Delete selected items', deleteSelectedCategories: 'Delete selected categories', selectAllCategories: 'Select all categories', protectedAllCategory: 'Cannot be deleted', selectedCount: 'selected', confirmDeleteItems: 'Remove selected items from the list? Original files will not be deleted.', confirmDeleteCategories: 'Delete selected categories?', doubleClickToRun: 'Double-click to run/open',
 	},
@@ -44,8 +44,12 @@ const folderInput = document.querySelector('#script-folder-setting');
 const ahkExeInput = document.querySelector('#ahk-exe-setting');
 const darkModeInput = document.querySelector('#header-dark-mode');
 const categoryDisplayInput = document.querySelector('#category-display-setting');
-const languageInput = document.querySelector('#language-setting');
+const languageToggle = document.querySelector('#language-toggle');
+const whatsNewDialog = document.querySelector('#whats-new-dialog');
+const checkUpdatesButton = document.querySelector('#check-updates-button');
+const installUpdateButton = document.querySelector('#install-update-button');
 const categoryDropdown = document.querySelector('#category-dropdown');
+const itemContextMenu = document.querySelector('#item-context-menu');
 const itemDialog = document.querySelector('#item-dialog');
 const categoryDialog = document.querySelector('#category-dialog');
 const itemForm = document.querySelector('#item-form');
@@ -61,7 +65,11 @@ let selectedCategory = '';
 const selectedItemIds = new Set();
 const selectedCategoryNames = new Set();
 let visibleItemIds = [];
+let multiSelectMode = false;
+let contextMenuItem = null;
 let toastTimer;
+let latestUpdate = null;
+let appVersion = '';
 
 function t(key) {
 	return translations[currentSettings.language]?.[key] || translations.vi[key] || key;
@@ -80,6 +88,11 @@ function applyLanguage() {
 	document.querySelector('#workspace-title').textContent = title;
 	document.querySelector('#library-title').textContent = t('items');
 	document.querySelector('#settings-button').title = t('settings');
+	languageToggle.setAttribute('aria-pressed', String(currentSettings.language === 'en'));
+	languageToggle.dataset.language = currentSettings.language;
+	languageToggle.title = t('switchLanguage');
+	languageToggle.setAttribute('aria-label', t('switchLanguage'));
+	renderUpdateButton();
 	document.querySelector('#header-dark-mode').parentElement.title = currentSettings.language === 'en' ? 'Toggle light/dark appearance' : 'Chuyển giao diện sáng/tối';
 }
 
@@ -107,7 +120,6 @@ function applySettingsToForm() {
 	ahkExeInput.value = currentSettings.ahkExePath || '';
 	darkModeInput.checked = currentSettings.mode === 'dark';
 	categoryDisplayInput.value = currentSettings.categoryDisplay;
-	languageInput.value = currentSettings.language;
 	document.querySelector('#category-sort-toggle').setAttribute('aria-pressed', String(currentSettings.categorySortingEnabled));
 	document.querySelector('#category-sort-toggle').classList.toggle('enabled', currentSettings.categorySortingEnabled);
 	document.querySelectorAll('input[name="theme-setting"]').forEach((input) => {
@@ -127,12 +139,12 @@ function collectSettings() {
 	return {
 		hotkey: hotkeyInput.value,
 		theme: document.querySelector('input[name="theme-setting"]:checked')?.value || defaults.theme,
-		mode: darkModeInput.checked ? 'dark' : 'light',
+		mode: currentSettings.mode,
 		scriptFolder: folderInput.value.trim(),
 		ahkExePath: ahkExeInput.value.trim(),
 		categoryDisplay: categoryDisplayInput.value,
-		language: languageInput.value,
-		categorySortingEnabled: document.querySelector('#category-sort-toggle').getAttribute('aria-pressed') === 'true',
+		language: currentSettings.language,
+		categorySortingEnabled: currentSettings.categorySortingEnabled,
 	};
 }
 
@@ -153,6 +165,8 @@ async function loadLibrary() {
 		}
 		currentLibrary.items ||= [];
 		currentLibrary.categories ||= [...defaultCategories];
+		const rememberedCategory = localStorage.getItem('2t-launcher-last-category') || '';
+		selectedCategory = currentLibrary.categories.includes(rememberedCategory) ? rememberedCategory : '';
 	} catch (error) {
 		currentLibrary = { items: [], categories: [...defaultCategories] };
 		showToast(error?.message || 'Không thể tải thư viện.', true);
@@ -224,6 +238,7 @@ function createCategoryButton(value, label, count, color) {
 
 function selectCategory(category) {
 	selectedCategory = category;
+	localStorage.setItem('2t-launcher-last-category', category);
 	document.querySelector('#page-title').textContent = category || t('all');
 	document.querySelector('#workspace-title').textContent = category || t('all');
 	categoryDropdown.value = category;
@@ -334,12 +349,17 @@ function renderItems() {
 function updateItemSelectionControls() {
 	const toolbar = document.querySelector('#bulk-items-actions');
 	const selectedCount = selectedItemIds.size;
-	toolbar.hidden = selectedCount === 0;
+	toolbar.hidden = !multiSelectMode;
 	document.querySelector('#selected-items-label').textContent = `${selectedCount} ${t('selectedCount')}`;
 	const selectAll = document.querySelector('#select-all-items');
 	const visibleSelected = visibleItemIds.filter((id) => selectedItemIds.has(id)).length;
 	selectAll.checked = visibleItemIds.length > 0 && visibleSelected === visibleItemIds.length;
 	selectAll.indeterminate = visibleSelected > 0 && visibleSelected < visibleItemIds.length;
+	document.querySelector('#bulk-delete-items').disabled = selectedCount === 0;
+	const toggle = document.querySelector('#multi-select-toggle');
+	toggle.setAttribute('aria-pressed', String(multiSelectMode));
+	toggle.title = t(multiSelectMode ? 'multiSelectOff' : 'multiSelectOn');
+	toggle.setAttribute('aria-label', toggle.title);
 }
 
 function updateCategorySelectionControls() {
@@ -365,8 +385,39 @@ function createActionButton(symbol, label, onClick) {
 function createItemRow(item) {
 	const row = document.createElement('div');
 	row.className = 'library-row';
+	row.tabIndex = 0;
+	row.addEventListener('contextmenu', (event) => showItemContextMenu(event, item));
+	row.addEventListener('keydown', (event) => {
+		if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+			const bounds = row.getBoundingClientRect();
+			showItemContextMenu(null, item, bounds.left + bounds.width / 2, bounds.top + bounds.height / 2);
+		}
+		if (event.key === 'Enter') runItem(item);
+	});
 	const identity = document.createElement('div');
 	identity.className = 'item-identity';
+	if (multiSelectMode) appendItemCheckbox(identity, item);
+	const copy = document.createElement('div');
+	copy.className = 'item-copy';
+	const art = document.createElement('div');
+	art.className = 'item-art';
+	art.textContent = /^https?:\/\//i.test(item.path) ? '↗' : (item.name.trim()[0] || '•').toLocaleUpperCase();
+	const name = document.createElement('strong');
+	name.textContent = item.name;
+	name.title = t('doubleClickToRun');
+	name.addEventListener('dblclick', () => runItem(item));
+	const description = document.createElement('span');
+	description.textContent = item.description;
+	copy.append(name, description);
+	identity.append(art, copy);
+	const category = document.createElement('span');
+	category.className = 'item-category';
+	category.textContent = item.category || t('all');
+	row.append(identity, category);
+	return row;
+}
+
+function appendItemCheckbox(container, item) {
 	const checkbox = document.createElement('input');
 	checkbox.type = 'checkbox';
 	checkbox.className = 'item-select-checkbox';
@@ -377,53 +428,19 @@ function createItemRow(item) {
 		else selectedItemIds.delete(item.id);
 		updateItemSelectionControls();
 	});
-	const copy = document.createElement('div');
-	copy.className = 'item-copy';
-	const name = document.createElement('strong');
-	name.textContent = item.name;
-	name.title = t('doubleClickToRun');
-	name.addEventListener('dblclick', () => runItem(item));
-	const description = document.createElement('span');
-	description.textContent = item.description || item.path;
-	copy.append(name, description);
-	identity.append(checkbox, copy);
-	const category = document.createElement('span');
-	category.className = 'item-category';
-	category.textContent = item.category || t('all');
-	const path = document.createElement('span');
-	path.className = 'item-path';
-	path.title = item.path;
-	path.textContent = item.path;
-	const actions = document.createElement('div');
-	actions.className = 'item-actions';
-	if (item.status === 'Đang chạy' || item.status === 'Tạm dừng') {
-		const paused = item.status === 'Tạm dừng';
-		actions.append(createActionButton(paused ? '▶' : 'Ⅱ', paused ? t('resume') : t('pause'), async () => {
-			try {
-				if (appApi?.ToggleAHKPause) await appApi.ToggleAHKPause(item.id);
-				await loadLibrary();
-			} catch (error) {
-				showToast(error?.message || 'Không thể đổi trạng thái AHK.', true);
-			}
-		}));
-	}
-	actions.append(
-		createActionButton('▶', `${t('open')} ${item.name}`, () => runItem(item)),
-		createActionButton('✎', `${t('edit')} ${item.name}`, () => openItemDialog(item)),
-		createActionButton('×', `${t('delete')} ${item.name}`, () => removeItem(item)),
-	);
-	row.append(identity, category, path, actions);
-	return row;
+	container.append(checkbox);
 }
 
 async function runItem(item) {
-	const isAHKScript = item.path.toLowerCase().endsWith('.ahk');
+	const isWebURL = /^https?:\/\//i.test(item.path);
+	const isAHKScript = !isWebURL && item.path.toLowerCase().endsWith('.ahk');
 	if (isAHKScript && !currentSettings.ahkExePath) {
 		ahkGuideDialog.showModal();
 		return;
 	}
 	try {
 		if (appApi?.RunItem) await appApi.RunItem(item.id);
+		else if (isWebURL) window.open(item.path, '_blank', 'noopener');
 		else if (isAHKScript && !currentSettings.ahkExePath) {
 			ahkGuideDialog.showModal();
 			return;
@@ -445,7 +462,7 @@ function openItemDialog(item = null) {
 	document.querySelector('#item-path').value = item?.path || '';
 	document.querySelector('#item-dialog-title').textContent = item ? t('edit') : t('addItem');
 	renderCategorySelect();
-	if (item?.category) document.querySelector('#item-category').value = item.category;
+	if (item?.category || selectedCategory) document.querySelector('#item-category').value = item?.category || selectedCategory;
 	itemDialog.showModal();
 }
 
@@ -465,12 +482,48 @@ async function submitItem(event) {
 			else currentLibrary.items.push({ ...item, id: crypto.randomUUID(), status: 'Sẵn sàng' });
 			saveFallbackLibrary();
 		}
+		if (!item.id && item.category) selectCategory(item.category);
 		itemDialog.close();
 		await loadLibrary();
 		await recordActivity(item.id ? t('editAction') : t('addAction'), item.name);
 		showToast(item.id ? (currentSettings.language === 'en' ? 'Item updated.' : 'Đã cập nhật mục.') : (currentSettings.language === 'en' ? 'Item added.' : 'Đã thêm mục.'));
 	} catch (error) {
 		itemError.textContent = error?.message || 'Không thể lưu mục.';
+	}
+}
+
+function showItemContextMenu(event, item, x = event?.clientX, y = event?.clientY) {
+	event?.preventDefault();
+	contextMenuItem = item;
+	const pauseButton = itemContextMenu.querySelector('[data-context-action="pause"]');
+	const canPause = item.status === 'Đang chạy' || item.status === 'Tạm dừng';
+	pauseButton.hidden = !canPause;
+	pauseButton.textContent = item.status === 'Tạm dừng' ? t('resume') : t('pause');
+	itemContextMenu.hidden = false;
+	const bounds = itemContextMenu.getBoundingClientRect();
+	itemContextMenu.style.left = `${Math.max(8, Math.min(x ?? 0, innerWidth - bounds.width - 8))}px`;
+	itemContextMenu.style.top = `${Math.max(8, Math.min(y ?? 0, innerHeight - bounds.height - 8))}px`;
+}
+
+function closeItemContextMenu() {
+	itemContextMenu.hidden = true;
+	contextMenuItem = null;
+}
+
+async function handleItemContextAction(action) {
+	const item = contextMenuItem;
+	closeItemContextMenu();
+	if (!item) return;
+	if (action === 'open') await runItem(item);
+	else if (action === 'edit') openItemDialog(item);
+	else if (action === 'delete') await removeItem(item);
+	else if (action === 'pause') {
+		try {
+			if (appApi?.ToggleAHKPause) await appApi.ToggleAHKPause(item.id);
+			await loadLibrary();
+		} catch (error) {
+			showToast(error?.message || 'Không thể đổi trạng thái AHK.', true);
+		}
 	}
 }
 
@@ -753,43 +806,161 @@ async function refreshAHKStatus() {
 
 async function loadAppInfo() {
 	try {
-		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.0.0', author: 'Tam Truong' };
-		document.querySelector('#app-version').textContent = `v${info.version}`;
+		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.2.0', author: 'Tam Truong' };
+		appVersion = info.version;
 	} catch {
-		document.querySelector('#app-version').textContent = 'v1.0.0';
+		appVersion = '1.2.0';
 	}
+	document.querySelector('#app-version').textContent = `v${appVersion}`;
+}
+
+function renderUpdateButton() {
+	if (!checkUpdatesButton) return;
+	const available = Boolean(latestUpdate?.updateAvailable);
+	checkUpdatesButton.dataset.state = available ? 'available' : '';
+	checkUpdatesButton.textContent = available ? `${t('updateAvailableShort')} ${latestUpdate.latestVersion} — ${t('updateAction')}` : t('checkNewVersion');
 }
 
 async function checkForUpdates(automatic = false) {
-	const message = document.querySelector('#update-message');
-	const checkButton = document.querySelector('#check-updates-button');
-	checkButton.disabled = true;
-	message.textContent = currentSettings.language === 'en' ? 'Checking GitHub Releases…' : 'Đang kiểm tra GitHub Releases…';
+	if (!automatic && latestUpdate?.updateAvailable) {
+		openWhatsNew(latestUpdate, true);
+		return;
+	}
+	checkUpdatesButton.disabled = true;
+	if (!automatic) checkUpdatesButton.textContent = t('checkingUpdates');
 	try {
-		const result = appApi?.CheckForUpdates ? await appApi.CheckForUpdates() : null;
-		if (!result) throw new Error(currentSettings.language === 'en' ? 'Available in the desktop app.' : 'Chỉ khả dụng trong ứng dụng desktop.');
-		message.textContent = result.updateAvailable
-			? `${t('updateAvailable')}: ${result.latestVersion} (đang dùng ${result.currentVersion})`
-			: `${t('latestVersion')} (${result.currentVersion})`;
-		const releaseButton = document.querySelector('#open-release-button');
-		releaseButton.hidden = !result.updateAvailable;
-		releaseButton.dataset.url = result.releaseUrl;
-		if (result.updateAvailable && automatic) {
-			showToast(`${t('updateAvailable')}: ${result.latestVersion}`);
+		if (!appApi?.CheckForUpdates) throw new Error(currentSettings.language === 'en' ? 'Available in the desktop app.' : 'Chỉ khả dụng trong ứng dụng desktop.');
+		latestUpdate = await appApi.CheckForUpdates();
+		if (!automatic) {
+			if (latestUpdate.updateAvailable) openWhatsNew(latestUpdate, true);
+			else showToast(`${t('latestVersion')} (v${latestUpdate.currentVersion})`);
 		}
 	} catch (error) {
-		message.textContent = `${t('updateFailed')}: ${error?.message || ''}`;
-		message.dataset.state = 'error';
+		if (!automatic) showToast(`${t('updateFailed')}: ${error?.message || ''}`, true);
 	} finally {
-		checkButton.disabled = false;
+		checkUpdatesButton.disabled = false;
+		renderUpdateButton();
 	}
 }
 
-function openLatestRelease() {
-	const url = document.querySelector('#open-release-button').dataset.url;
-	if (!url) return;
-	if (window.runtime?.BrowserOpenURL) window.runtime.BrowserOpenURL(url);
-	else window.open(url, '_blank', 'noopener');
+function renderReleaseNotes(text) {
+	const body = document.querySelector('#whats-new-body');
+	body.replaceChildren();
+	const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+	let list = null;
+	const plain = (value) => value.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
+	for (const line of lines) {
+		const trimmed = line.trim();
+		if (!trimmed) {
+			list = null;
+			continue;
+		}
+		const heading = trimmed.match(/^#{1,6}\s+(.*)$/);
+		const bullet = trimmed.match(/^[-*]\s+(.*)$/);
+		if (heading) {
+			list = null;
+			const element = document.createElement('h3');
+			element.textContent = plain(heading[1]);
+			body.append(element);
+		} else if (bullet) {
+			if (!list) {
+				list = document.createElement('ul');
+				body.append(list);
+			}
+			const item = document.createElement('li');
+			item.textContent = plain(bullet[1]);
+			list.append(item);
+		} else {
+			list = null;
+			const paragraph = document.createElement('p');
+			paragraph.textContent = plain(trimmed);
+			body.append(paragraph);
+		}
+	}
+	if (!body.childElementCount) {
+		const paragraph = document.createElement('p');
+		paragraph.textContent = t('noReleaseNotes');
+		body.append(paragraph);
+	}
+}
+
+function formatReleaseDate(value) {
+	const date = value ? new Date(value) : null;
+	if (!date || Number.isNaN(date.getTime())) return '';
+	return date.toLocaleDateString(currentSettings.language === 'en' ? 'en-US' : 'vi-VN', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function openWhatsNew(release, offerUpdate) {
+	const version = release.latestVersion || release.version || `v${appVersion}`;
+	document.querySelector('#whats-new-title').textContent = `${t('whatsNewIn')} ${version}`;
+	document.querySelector('#whats-new-date').textContent = formatReleaseDate(release.publishedAt);
+	renderReleaseNotes(release.releaseNotes ?? release.notes);
+	document.querySelector('#update-progress').textContent = offerUpdate ? `${t('currentVersionLabel')} v${appVersion} → ${version}` : '';
+	document.querySelector('#update-progress').dataset.state = '';
+	installUpdateButton.hidden = !offerUpdate;
+	installUpdateButton.disabled = false;
+	const dismiss = document.querySelector('#whats-new-dismiss');
+	dismiss.disabled = false;
+	dismiss.textContent = offerUpdate ? t('later') : t('close');
+	if (!whatsNewDialog.open) whatsNewDialog.showModal();
+}
+
+async function installUpdate() {
+	const progress = document.querySelector('#update-progress');
+	const dismiss = document.querySelector('#whats-new-dismiss');
+	installUpdateButton.disabled = true;
+	dismiss.disabled = true;
+	progress.dataset.state = '';
+	progress.textContent = `${t('downloading')}…`;
+	try {
+		if (!appApi?.InstallUpdate) throw new Error(currentSettings.language === 'en' ? 'Available in the desktop app.' : 'Chỉ khả dụng trong ứng dụng desktop.');
+		await appApi.InstallUpdate();
+		progress.textContent = t('restartingForUpdate');
+	} catch (error) {
+		progress.dataset.state = 'error';
+		progress.textContent = `${t('updateInstallFailed')}: ${error?.message || ''}`;
+		installUpdateButton.disabled = false;
+		dismiss.disabled = false;
+	}
+}
+
+async function showWhatsNewAfterUpdate() {
+	if (!appApi?.MarkVersionSeen) return;
+	const lastSeen = currentSettings.lastSeenVersion || '';
+	try {
+		await appApi.MarkVersionSeen();
+	} catch {
+		return;
+	}
+	if (!lastSeen || lastSeen === appVersion) return;
+	let release = { version: `v${appVersion}`, notes: `${t('updatedTo')} v${appVersion}.` };
+	try {
+		if (appApi.GetReleaseNotes) release = await appApi.GetReleaseNotes();
+	} catch {
+		// Offline: keep the short message.
+	}
+	openWhatsNew(release, false);
+}
+
+let persistQueue = Promise.resolve();
+
+// Header toggles (language, light/dark, category sorting) apply immediately and are saved
+// in order, without reading the unsaved Settings form.
+function persistSettings(changes) {
+	currentSettings = { ...currentSettings, ...changes };
+	applyTheme();
+	applyLanguage();
+	renderLibrary();
+	const snapshot = { ...currentSettings };
+	persistQueue = persistQueue.then(async () => {
+		try {
+			if (appApi?.SaveSettings) await appApi.SaveSettings(snapshot);
+			else localStorage.setItem('2t-launcher-settings', JSON.stringify(snapshot));
+		} catch (error) {
+			showToast(error?.message || 'Không thể lưu cài đặt.', true);
+		}
+	});
+	return persistQueue;
 }
 
 async function saveSettings() {
@@ -842,34 +1013,27 @@ async function browseForAHK() {
 
 async function resetSettings() {
 	if (!await confirmInApp(t('confirmResetSettings'), t('restoreDefaults'))) return;
-	try {
-		if (appApi?.ResetSettings) {
-			await appApi.ResetSettings();
-			currentSettings = { ...defaults, ...(await appApi.GetSettings()) };
-		} else {
-			currentSettings = { ...defaults };
-			localStorage.setItem('2t-launcher-settings', JSON.stringify(currentSettings));
-		}
-		applySettingsToForm();
-		applyTheme();
-		applyCategoryDisplay();
-		applyLanguage();
-		renderLibrary();
-		showMessage(currentSettings.language === 'en' ? 'Settings restored to defaults.' : 'Đã khôi phục cài đặt mặc định.');
-	} catch (error) {
-		showMessage(error?.message || 'Không thể đặt lại cài đặt.', true);
-	}
+	const saved = currentSettings;
+	currentSettings = { ...defaults, mode: saved.mode, language: saved.language, categorySortingEnabled: saved.categorySortingEnabled, lastSeenVersion: saved.lastSeenVersion };
+	applySettingsToForm();
+	currentSettings = saved;
+	showMessage(t('applyOnSave'));
 }
 
 document.querySelector('#settings-button').addEventListener('click', (event) => {
 	if (settingsDialog.open) settingsDialog.close();
-	else settingsDialog.showModal();
+	else {
+		applySettingsToForm();
+		showMessage('');
+		settingsDialog.showModal();
+	}
 	const button = event.currentTarget;
 	button.setAttribute('aria-pressed', String(settingsDialog.open));
 	button.classList.toggle('active', settingsDialog.open);
 });
 document.querySelector('#settings-close').addEventListener('click', () => settingsDialog.close());
 settingsDialog.addEventListener('close', () => {
+	applySettingsToForm();
 	const button = document.querySelector('#settings-button');
 	button.setAttribute('aria-pressed', 'false');
 	button.classList.remove('active');
@@ -885,8 +1049,12 @@ document.querySelector('#save-settings-button').addEventListener('click', saveSe
 document.querySelector('#browse-folder-button').addEventListener('click', browseForFolder);
 document.querySelector('#browse-ahk-button').addEventListener('click', browseForAHK);
 document.querySelector('#reset-settings-button').addEventListener('click', resetSettings);
-document.querySelector('#check-updates-button').addEventListener('click', checkForUpdates);
-document.querySelector('#open-release-button').addEventListener('click', openLatestRelease);
+checkUpdatesButton.addEventListener('click', () => checkForUpdates(false));
+installUpdateButton.addEventListener('click', installUpdate);
+window.runtime?.EventsOn?.('update:progress', (event) => {
+	if (event?.stage === 'downloading') document.querySelector('#update-progress').textContent = `${t('downloading')}… ${event.percent}%`;
+	else if (event?.stage === 'restarting') document.querySelector('#update-progress').textContent = t('restartingForUpdate');
+});
 document.querySelector('#history-button').addEventListener('click', async () => {
 	historyDialog.showModal();
 	await loadHistory();
@@ -897,6 +1065,20 @@ document.querySelector('#empty-add-button').addEventListener('click', () => open
 document.querySelector('#manage-categories-button').addEventListener('click', () => {
 	categoryError.textContent = '';
 	categoryDialog.showModal();
+});
+itemContextMenu.querySelectorAll('[data-context-action]').forEach((button) => {
+	button.addEventListener('click', () => handleItemContextAction(button.dataset.contextAction));
+});
+document.addEventListener('pointerdown', (event) => {
+	if (!itemContextMenu.hidden && !itemContextMenu.contains(event.target)) closeItemContextMenu();
+});
+document.addEventListener('keydown', (event) => {
+	if (event.key === 'Escape') closeItemContextMenu();
+});
+document.querySelector('#multi-select-toggle').addEventListener('click', () => {
+	multiSelectMode = !multiSelectMode;
+	if (!multiSelectMode) selectedItemIds.clear();
+	renderItems();
 });
 document.querySelector('#select-all-items').addEventListener('change', (event) => {
 	for (const id of visibleItemIds) {
@@ -920,21 +1102,15 @@ document.querySelector('#pick-item-file').addEventListener('click', () => choose
 document.querySelector('#pick-item-folder').addEventListener('click', () => chooseItemPath('PickItemFolder'));
 document.querySelector('#library-search').addEventListener('input', renderItems);
 categoryDropdown.addEventListener('change', () => selectCategory(categoryDropdown.value));
-categoryDisplayInput.addEventListener('change', () => {
-	currentSettings.categoryDisplay = categoryDisplayInput.value;
-	applyCategoryDisplay();
-});
-languageInput.addEventListener('change', () => {
-	currentSettings.language = languageInput.value;
-	applyLanguage();
-	renderLibrary();
+languageToggle.addEventListener('click', () => {
+	void persistSettings({ language: currentSettings.language === 'en' ? 'vi' : 'en' });
 });
 document.querySelector('#category-sort-toggle').addEventListener('click', async (event) => {
-	currentSettings.categorySortingEnabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
-	event.currentTarget.setAttribute('aria-pressed', String(currentSettings.categorySortingEnabled));
-	event.currentTarget.classList.toggle('enabled', currentSettings.categorySortingEnabled);
-	renderCategories();
-	await saveSettings();
+	const enabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
+	event.currentTarget.setAttribute('aria-pressed', String(enabled));
+	event.currentTarget.classList.toggle('enabled', enabled);
+	await persistSettings({ categorySortingEnabled: enabled });
+	applyCategoryDisplay();
 });
 document.addEventListener('keydown', (event) => {
 	if (event.ctrlKey && event.key.toLowerCase() === 'k') {
@@ -947,21 +1123,16 @@ categoryForm.addEventListener('submit', addCategory);
 document.querySelectorAll('[data-close-dialog]').forEach((button) => {
 	button.addEventListener('click', () => button.closest('dialog').close());
 });
-document.querySelectorAll('input[name="theme-setting"]').forEach((input) => {
-	input.addEventListener('change', () => {
-		currentSettings.theme = input.value;
-		applyTheme();
-	});
-});
 darkModeInput.addEventListener('change', () => {
-	currentSettings.mode = darkModeInput.checked ? 'dark' : 'light';
-	applyTheme();
-	saveSettings();
+	void persistSettings({ mode: darkModeInput.checked ? 'dark' : 'light' });
 });
 
-void loadSettings();
+const settingsReady = loadSettings();
 void loadLibrary();
-void loadAppInfo().then(() => checkForUpdates(true));
+void Promise.all([settingsReady, loadAppInfo()]).then(async () => {
+	await showWhatsNewAfterUpdate();
+	await checkForUpdates(true);
+});
 void refreshSystemMetrics();
 void refreshAHKStatus();
 window.setInterval(refreshSystemMetrics, 5000);

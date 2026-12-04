@@ -14,9 +14,9 @@ import (
 )
 
 const (
-	AppVersion = "1.1.0"
+	AppVersion = "1.2.0"
 	AppAuthor  = "Tam Truong"
-	releaseAPI = "https://api.github.com/repos/phuckhang2020/2T-Launcher-PRO/releases/latest"
+	releaseAPI = "https://api.github.com/repos/phuckhang2020/2T-Launcher-PRO/releases"
 )
 
 type AppInfo struct {
@@ -28,7 +28,19 @@ type UpdateInfo struct {
 	CurrentVersion  string `json:"currentVersion"`
 	LatestVersion   string `json:"latestVersion"`
 	ReleaseURL      string `json:"releaseUrl"`
+	ReleaseNotes    string `json:"releaseNotes"`
+	PublishedAt     string `json:"publishedAt"`
+	AssetName       string `json:"assetName"`
+	AssetURL        string `json:"assetUrl"`
+	InstallMode     string `json:"installMode"`
 	UpdateAvailable bool   `json:"updateAvailable"`
+}
+
+type ReleaseNotes struct {
+	Version     string `json:"version"`
+	Notes       string `json:"notes"`
+	PublishedAt string `json:"publishedAt"`
+	ReleaseURL  string `json:"releaseUrl"`
 }
 
 type SystemMetrics struct {
@@ -37,43 +49,78 @@ type SystemMetrics struct {
 	GPUPercent    float64 `json:"gpuPercent"`
 }
 
+type githubAsset struct {
+	Name               string `json:"name"`
+	BrowserDownloadURL string `json:"browser_download_url"`
+}
+
+type githubRelease struct {
+	TagName     string        `json:"tag_name"`
+	HTMLURL     string        `json:"html_url"`
+	Body        string        `json:"body"`
+	PublishedAt string        `json:"published_at"`
+	Assets      []githubAsset `json:"assets"`
+}
+
 func (a *App) GetAppInfo() AppInfo {
 	return AppInfo{Version: AppVersion, Author: AppAuthor}
 }
 
-func (a *App) CheckForUpdates() (UpdateInfo, error) {
+func fetchRelease(endpoint string) (githubRelease, error) {
 	requestContext, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
-	request, err := http.NewRequestWithContext(requestContext, http.MethodGet, releaseAPI, nil)
+	request, err := http.NewRequestWithContext(requestContext, http.MethodGet, endpoint, nil)
 	if err != nil {
-		return UpdateInfo{}, err
+		return githubRelease{}, err
 	}
 	request.Header.Set("Accept", "application/vnd.github+json")
 	request.Header.Set("User-Agent", "2T-Launcher-PRO")
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
-		return UpdateInfo{}, fmt.Errorf("không thể kiểm tra GitHub Releases: %w", err)
+		return githubRelease{}, fmt.Errorf("không thể kiểm tra GitHub Releases: %w", err)
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return UpdateInfo{}, fmt.Errorf("GitHub Releases trả về HTTP %d", response.StatusCode)
+		return githubRelease{}, fmt.Errorf("GitHub Releases trả về HTTP %d", response.StatusCode)
 	}
-	var release struct {
-		TagName string `json:"tag_name"`
-		HTMLURL string `json:"html_url"`
-	}
+	var release githubRelease
 	if err := json.NewDecoder(response.Body).Decode(&release); err != nil {
-		return UpdateInfo{}, fmt.Errorf("phản hồi GitHub không hợp lệ: %w", err)
+		return githubRelease{}, fmt.Errorf("phản hồi GitHub không hợp lệ: %w", err)
 	}
 	if release.TagName == "" || release.HTMLURL == "" {
-		return UpdateInfo{}, errors.New("không tìm thấy bản phát hành GitHub mới nhất")
+		return githubRelease{}, errors.New("không tìm thấy bản phát hành GitHub")
 	}
+	return release, nil
+}
+
+func (a *App) CheckForUpdates() (UpdateInfo, error) {
+	release, err := fetchRelease(releaseAPI + "/latest")
+	if err != nil {
+		return UpdateInfo{}, err
+	}
+	mode := currentInstallMode()
+	asset := selectUpdateAsset(release.Assets, mode)
 	return UpdateInfo{
 		CurrentVersion:  AppVersion,
 		LatestVersion:   release.TagName,
 		ReleaseURL:      release.HTMLURL,
+		ReleaseNotes:    release.Body,
+		PublishedAt:     release.PublishedAt,
+		AssetName:       asset.Name,
+		AssetURL:        asset.BrowserDownloadURL,
+		InstallMode:     mode,
 		UpdateAvailable: compareVersions(release.TagName, AppVersion) > 0,
 	}, nil
+}
+
+// GetReleaseNotes returns the published notes of the running version, used for the
+// "What's new" panel shown once after an update.
+func (a *App) GetReleaseNotes() (ReleaseNotes, error) {
+	release, err := fetchRelease(releaseAPI + "/tags/v" + AppVersion)
+	if err != nil {
+		return ReleaseNotes{}, err
+	}
+	return ReleaseNotes{Version: release.TagName, Notes: release.Body, PublishedAt: release.PublishedAt, ReleaseURL: release.HTMLURL}, nil
 }
 
 func compareVersions(left, right string) int {

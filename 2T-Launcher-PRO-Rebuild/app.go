@@ -25,6 +25,7 @@ type Settings struct {
 	CategoryDisplay        string `json:"categoryDisplay"`
 	Language               string `json:"language"`
 	CategorySortingEnabled bool   `json:"categorySortingEnabled"`
+	LastSeenVersion        string `json:"lastSeenVersion"`
 }
 
 type App struct {
@@ -36,6 +37,8 @@ type App struct {
 	history      []HistoryEntry
 	historyPath  string
 	mu           sync.RWMutex
+	// shortcutSynced is set once the Desktop shortcut has been written in this session.
+	shortcutSynced bool
 }
 
 func NewApp() *App {
@@ -133,14 +136,21 @@ func (a *App) SaveSettings(settings Settings) error {
 		}
 		settings.AHKExePath = path
 	}
-	if err := updateDesktopShortcut(a.ctx, settings.Hotkey); err != nil {
-		return err
+	a.mu.RLock()
+	settings.LastSeenVersion = a.settings.LastSeenVersion
+	hotkeyChanged := a.settings.Hotkey != settings.Hotkey || !a.shortcutSynced
+	a.mu.RUnlock()
+	if hotkeyChanged {
+		if err := updateDesktopShortcut(a.ctx, settings.Hotkey); err != nil {
+			return err
+		}
 	}
 	if err := a.writeSettings(settings); err != nil {
 		return err
 	}
 	a.mu.Lock()
 	a.settings = settings
+	a.shortcutSynced = true
 	a.mu.Unlock()
 	return nil
 }

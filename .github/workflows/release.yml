@@ -90,7 +90,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
+          # Use this version's CHANGELOG section as the release notes; the app shows them as "What's new".
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $notes = New-Object System.Collections.Generic.List[string]
+          $inSection = $false
+          foreach ($line in Get-Content -Path "CHANGELOG.md" -Encoding UTF8) {
+            if ($line -match '^## \[') {
+              if ($inSection) { break }
+              $inSection = $line -match "^## \[$([regex]::Escape($version))\]"
+              continue
+            }
+            if ($inSection) { $notes.Add($line) }
+          }
+          $notesText = ($notes -join "`n").Trim()
+          if (!$notesText) { throw "CHANGELOG.md has no section for $version." }
+          $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          [System.IO.File]::WriteAllText($notesFile, $notesText, (New-Object System.Text.UTF8Encoding $false))
           gh release create "$env:GITHUB_REF_NAME" `
             "$env:INSTALLER_PATH" "$env:PORTABLE_ARCHIVE" "$env:ARCHIVE_PATH" `
             --title "2T Launcher PRO $env:GITHUB_REF_NAME" `
-            --generate-notes
+            --notes-file "$notesFile"

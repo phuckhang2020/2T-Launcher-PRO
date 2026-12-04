@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -88,16 +89,18 @@ func (a *App) SaveItem(item LauncherItem) (LauncherItem, error) {
 		return LauncherItem{}, errors.New("hãy nhập tên mục")
 	}
 	if item.Path == "" {
-		return LauncherItem{}, errors.New("hãy chọn file hoặc thư mục")
+		return LauncherItem{}, errors.New("hãy nhập đường dẫn hoặc URL")
 	}
-	absolutePath, err := filepath.Abs(item.Path)
-	if err != nil {
-		return LauncherItem{}, fmt.Errorf("đường dẫn không hợp lệ: %w", err)
+	if !isWebURL(item.Path) {
+		absolutePath, err := filepath.Abs(item.Path)
+		if err != nil {
+			return LauncherItem{}, fmt.Errorf("đường dẫn không hợp lệ: %w", err)
+		}
+		if _, err := os.Stat(absolutePath); err != nil {
+			return LauncherItem{}, fmt.Errorf("không tìm thấy file hoặc thư mục: %w", err)
+		}
+		item.Path = absolutePath
 	}
-	if _, err := os.Stat(absolutePath); err != nil {
-		return LauncherItem{}, fmt.Errorf("không tìm thấy file hoặc thư mục: %w", err)
-	}
-	item.Path = absolutePath
 
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -105,10 +108,11 @@ func (a *App) SaveItem(item LauncherItem) (LauncherItem, error) {
 		return LauncherItem{}, errors.New("danh mục không tồn tại")
 	}
 	if item.ID == "" {
-		item.ID, err = newItemID()
+		id, err := newItemID()
 		if err != nil {
 			return LauncherItem{}, err
 		}
+		item.ID = id
 		item.Status = "Sẵn sàng"
 		a.library.Items = append(a.library.Items, item)
 	} else {
@@ -130,6 +134,11 @@ func (a *App) SaveItem(item LauncherItem) (LauncherItem, error) {
 		return LauncherItem{}, err
 	}
 	return item, nil
+}
+
+func isWebURL(value string) bool {
+	parsed, err := url.ParseRequestURI(value)
+	return err == nil && (strings.EqualFold(parsed.Scheme, "http") || strings.EqualFold(parsed.Scheme, "https")) && parsed.Hostname() != ""
 }
 
 func (a *App) DeleteItem(id string) error {
@@ -359,6 +368,13 @@ func (a *App) RunItem(id string) error {
 	a.mu.RUnlock()
 	if !found {
 		return errors.New("không tìm thấy mục cần mở")
+	}
+	if isWebURL(item.Path) {
+		if a.ctx == nil {
+			return errors.New("ứng dụng chưa khởi động")
+		}
+		wailsruntime.BrowserOpenURL(a.ctx, item.Path)
+		return nil
 	}
 	info, err := os.Stat(item.Path)
 	if err != nil {

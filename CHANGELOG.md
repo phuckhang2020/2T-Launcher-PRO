@@ -6,6 +6,19 @@ Notable changes to this project are documented here.
 
 - No changes yet.
 
+## [1.2.0] - 2026-12-05
+
+- Update in one click: the footer checks GitHub Releases, shows what's new, then downloads and installs the latest version (installer or portable) and restarts the app.
+- Show "What's new" once after the app has been updated.
+- Show the app name, version, and author with a "Check for new version" link at the bottom left.
+- Switch between English and Vietnamese with the EN/VI toggle next to the light/dark switch.
+- Apply Settings only when Save settings is pressed; closing Settings discards unsaved changes, and Reset fills the form with defaults to review before saving.
+- Add web links (http/https) as items; they open in the default browser.
+- Open, edit, pause/resume, or delete an item from its right-click menu (also Shift+F10 or the Menu key).
+- Turn multi-select on or off from the list toolbar; select all and bulk delete appear only while it is on.
+- Remember the last selected category and preselect it when adding an item.
+- Update the Desktop shortcut only when its hotkey changes, so toggles save faster.
+
 ## [1.1.0] - 2026-10-15
 
 - Add a Windows desktop rebuild with an NSIS installer and portable ZIP package.

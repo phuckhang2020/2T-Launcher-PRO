@@ -58,6 +58,42 @@ func TestWriteSettingsPersistsJSON(t *testing.T) {
 	}
 }
 
+func TestSaveItemAcceptsHTTPURL(t *testing.T) {
+	root := t.TempDir()
+	app := &App{
+		library:     defaultLibrary(),
+		libraryPath: filepath.Join(root, "library.json"),
+	}
+
+	item, err := app.SaveItem(LauncherItem{Name: "Docs", Path: "https://example.com/docs"})
+	if err != nil {
+		t.Fatalf("SaveItem() error = %v", err)
+	}
+	if item.Path != "https://example.com/docs" {
+		t.Fatalf("saved URL = %q, want unchanged URL", item.Path)
+	}
+	if len(app.GetLibrary().Items) != 1 {
+		t.Fatal("SaveItem() did not persist the URL item")
+	}
+}
+
+func TestIsWebURLOnlyAcceptsHTTPAndHTTPS(t *testing.T) {
+	for _, test := range []struct {
+		value string
+		want  bool
+	}{
+		{value: "https://example.com", want: true},
+		{value: "http://localhost:8080/page", want: true},
+		{value: "file:///tmp/report", want: false},
+		{value: "https://", want: false},
+		{value: "example.com", want: false},
+	} {
+		if got := isWebURL(test.value); got != test.want {
+			t.Errorf("isWebURL(%q) = %t, want %t", test.value, got, test.want)
+		}
+	}
+}
+
 func TestRunAHKItemRequiresConfiguredExecutable(t *testing.T) {
 	scriptPath := filepath.Join(t.TempDir(), "sample.ahk")
 	if err := os.WriteFile(scriptPath, []byte("#Requires AutoHotkey v2.0\n"), 0o600); err != nil {
@@ -239,5 +275,67 @@ func TestGetHistoryFiltersByTimeFrame(t *testing.T) {
 	entries := app.GetHistory("24h")
 	if len(entries) != 1 || entries[0].Action != "recent" {
 		t.Fatalf("GetHistory(24h) = %#v, want only recent entry", entries)
+	}
+}
+
+func TestSelectUpdateAssetMatchesInstallMode(t *testing.T) {
+	assets := []githubAsset{
+		{Name: "2T-Launcher-PRO-v1.2.0-AHK-Source.zip", BrowserDownloadURL: "https://github.com/a/source.zip"},
+		{Name: "2T-Launcher-PRO-v1.2.0-Portable.zip", BrowserDownloadURL: "https://github.com/a/portable.zip"},
+		{Name: "2T-Launcher-PRO-v1.2.0-Setup.exe", BrowserDownloadURL: "https://github.com/a/setup.exe"},
+	}
+	if got := selectUpdateAsset(assets, installModeInstaller); got.Name != "2T-Launcher-PRO-v1.2.0-Setup.exe" {
+		t.Fatalf("installer asset = %q", got.Name)
+	}
+	if got := selectUpdateAsset(assets, installModePortable); got.Name != "2T-Launcher-PRO-v1.2.0-Portable.zip" {
+		t.Fatalf("portable asset = %q", got.Name)
+	}
+	if got := selectUpdateAsset(nil, installModePortable); got.Name != "" {
+		t.Fatalf("empty asset list returned %q", got.Name)
+	}
+}
+
+func TestDetectInstallModeUsesUninstaller(t *testing.T) {
+	root := t.TempDir()
+	executable := filepath.Join(root, "2T Launcher PRO.exe")
+	if got := detectInstallMode(executable); got != installModePortable {
+		t.Fatalf("mode without uninstaller = %q, want portable", got)
+	}
+	if err := os.WriteFile(filepath.Join(root, "uninstall.exe"), nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if got := detectInstallMode(executable); got != installModeInstaller {
+		t.Fatalf("mode with uninstaller = %q, want installer", got)
+	}
+}
+
+func TestIsAllowedUpdateURL(t *testing.T) {
+	for _, test := range []struct {
+		value string
+		want  bool
+	}{
+		{value: "https://github.com/phuckhang2020/2T-Launcher-PRO/releases/download/v1.2.0/setup.exe", want: true},
+		{value: "https://objects.githubusercontent.com/github-production-release-asset/x", want: true},
+		{value: "http://github.com/insecure", want: false},
+		{value: "https://example.com/setup.exe", want: false},
+		{value: "https://github.com.evil.test/setup.exe", want: false},
+	} {
+		if got := isAllowedUpdateURL(test.value); got != test.want {
+			t.Errorf("isAllowedUpdateURL(%q) = %t, want %t", test.value, got, test.want)
+		}
+	}
+}
+
+func TestMarkVersionSeenPersistsCurrentVersion(t *testing.T) {
+	app := &App{settings: defaultSettings(), settingsPath: filepath.Join(t.TempDir(), "settings.json")}
+	if err := app.MarkVersionSeen(); err != nil {
+		t.Fatalf("MarkVersionSeen() error = %v", err)
+	}
+	if app.GetSettings().LastSeenVersion != AppVersion {
+		t.Fatalf("last seen version = %q, want %q", app.GetSettings().LastSeenVersion, AppVersion)
+	}
+	data, err := os.ReadFile(app.settingsPath)
+	if err != nil || !strings.Contains(string(data), `"lastSeenVersion": "`+AppVersion+`"`) {
+		t.Fatalf("settings file does not record the version: %s (%v)", data, err)
 	}
 }

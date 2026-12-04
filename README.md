@@ -5,12 +5,17 @@ application and as the original AutoHotkey edition.
 
 ## Features
 
-- Add, edit, search, open, run, and bulk-remove file, folder, and AHK entries.
+- Add, edit, search, open, run, and bulk-remove file, folder, AHK, and web link
+	entries; right-click an entry to open, edit, pause, or delete it.
 - Create and manage categories, filter the list, and reorder categories.
-- Use English or Vietnamese, light or dark appearance, and pane or dropdown
-	category navigation.
+- Switch between English and Vietnamese (EN/VI) and light or dark appearance from
+	the header; choose pane or dropdown category navigation in Settings, which
+	apply when saved.
 - Configure AutoHotkey when needed; ordinary files and folders do not require it.
 - Review local activity history and current CPU, memory, and GPU usage.
+- Check for a new version from the footer, read what's new, and update in one
+	click; the app downloads the matching installer or portable build and
+	restarts.
 - Install the Wails desktop edition or run its portable executable.
 
 ## Requirements

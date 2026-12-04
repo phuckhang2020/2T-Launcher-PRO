@@ -42,12 +42,24 @@ export function GetLibrary() {
   return window['go']['main']['App']['GetLibrary']();
 }
 
+export function GetReleaseNotes() {
+  return window['go']['main']['App']['GetReleaseNotes']();
+}
+
 export function GetSettings() {
   return window['go']['main']['App']['GetSettings']();
 }
 
 export function GetSystemMetrics() {
   return window['go']['main']['App']['GetSystemMetrics']();
+}
+
+export function InstallUpdate() {
+  return window['go']['main']['App']['InstallUpdate']();
+}
+
+export function MarkVersionSeen() {
+  return window['go']['main']['App']['MarkVersionSeen']();
 }
 
 export function PickAHKExecutable() {

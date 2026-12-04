@@ -108,6 +108,24 @@ export namespace main {
 		    return a;
 		}
 	}
+	export class ReleaseNotes {
+	    version: string;
+	    notes: string;
+	    publishedAt: string;
+	    releaseUrl: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new ReleaseNotes(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.version = source["version"];
+	        this.notes = source["notes"];
+	        this.publishedAt = source["publishedAt"];
+	        this.releaseUrl = source["releaseUrl"];
+	    }
+	}
 	export class Settings {
 	    hotkey: string;
 	    theme: string;
@@ -117,6 +135,7 @@ export namespace main {
 	    categoryDisplay: string;
 	    language: string;
 	    categorySortingEnabled: boolean;
+	    lastSeenVersion: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Settings(source);
@@ -132,6 +151,7 @@ export namespace main {
 	        this.categoryDisplay = source["categoryDisplay"];
 	        this.language = source["language"];
 	        this.categorySortingEnabled = source["categorySortingEnabled"];
+	        this.lastSeenVersion = source["lastSeenVersion"];
 	    }
 	}
 	export class SystemMetrics {
@@ -154,6 +174,11 @@ export namespace main {
 	    currentVersion: string;
 	    latestVersion: string;
 	    releaseUrl: string;
+	    releaseNotes: string;
+	    publishedAt: string;
+	    assetName: string;
+	    assetUrl: string;
+	    installMode: string;
 	    updateAvailable: boolean;
 	
 	    static createFrom(source: any = {}) {
@@ -165,6 +190,11 @@ export namespace main {
 	        this.currentVersion = source["currentVersion"];
 	        this.latestVersion = source["latestVersion"];
 	        this.releaseUrl = source["releaseUrl"];
+	        this.releaseNotes = source["releaseNotes"];
+	        this.publishedAt = source["publishedAt"];
+	        this.assetName = source["assetName"];
+	        this.assetUrl = source["assetUrl"];
+	        this.installMode = source["installMode"];
 	        this.updateAvailable = source["updateAvailable"];
 	    }
 	}

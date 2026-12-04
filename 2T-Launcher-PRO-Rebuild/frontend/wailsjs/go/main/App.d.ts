@@ -22,9 +22,15 @@ export function GetHistory(arg1:string):Promise<Array<main.HistoryEntry>>;
 
 export function GetLibrary():Promise<main.LibraryData>;
 
+export function GetReleaseNotes():Promise<main.ReleaseNotes>;
+
 export function GetSettings():Promise<main.Settings>;
 
 export function GetSystemMetrics():Promise<main.SystemMetrics>;
+
+export function InstallUpdate():Promise<void>;
+
+export function MarkVersionSeen():Promise<void>;
 
 export function PickAHKExecutable():Promise<string>;
 
