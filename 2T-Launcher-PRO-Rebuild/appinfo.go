@@ -14,7 +14,7 @@ import (
 )
 
 const (
-	AppVersion = "1.2.0"
+	AppVersion = "1.2.1"
 	AppAuthor  = "Tam Truong"
 	releaseAPI = "https://api.github.com/repos/phuckhang2020/2T-Launcher-PRO/releases"
 )

@@ -6,6 +6,10 @@ Notable changes to this project are documented here.
 
 - No changes yet.
 
+## [1.2.1] - 2026-12-05
+
+- Show the app name and version in the sidebar under Manage categories; the line below tells you whether you are on the latest version or a newer one is available, and clicking the app name shows what's new in this version.
+
 ## [1.2.0] - 2026-12-05
 
 - Update in one click: the footer checks GitHub Releases, shows what's new, then downloads and installs the latest version (installer or portable) and restarts the app.

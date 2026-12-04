@@ -13,7 +13,7 @@ const defaults = {
 const defaultCategories = ['SAP', 'Excel', 'Outlook', 'File Management', 'Power BI', 'Utility'];
 const translations = {
 	vi: {
-		checkNewVersion: 'Kiểm tra phiên bản mới', checkingUpdates: 'Đang kiểm tra…', updateAvailableShort: 'Có bản mới', updateAction: 'Cập nhật', whatsNew: 'Có gì mới', whatsNewIn: 'Có gì mới trong', updateNow: 'Cập nhật ngay', later: 'Để sau', close: 'Đóng', downloading: 'Đang tải bản cập nhật', restartingForUpdate: 'Đang cài đặt và khởi động lại…', updateInstallFailed: 'Không thể cập nhật', updatedTo: 'Đã cập nhật lên', noReleaseNotes: 'Bản phát hành này chưa có ghi chú.', applyOnSave: 'Đã khôi phục mặc định trong biểu mẫu. Nhấn Lưu cài đặt để áp dụng.', switchLanguage: 'Switch to English', currentVersionLabel: 'đang dùng', workspace: 'Workspace', notice: 'THÔNG BÁO', noticeTitle: 'Thông báo', categories: 'DANH MỤC', manageCategories: 'Quản lý danh mục', addItem: 'Thêm mục', itemLocation: 'File, thư mục hoặc link', itemLocationPlaceholder: 'Dán URL http(s) hoặc chọn đường dẫn', multiSelectOn: 'Bật chọn nhiều mục', multiSelectOff: 'Tắt chọn nhiều mục',
+		checkingUpdates: 'Đang kiểm tra…', onLatestVersion: 'Bạn đang dùng phiên bản mới nhất', newVersionAvailable: 'Đã có phiên bản mới', checkFailedRetry: 'Không kiểm tra được — Thử lại', viewWhatsNew: 'Xem có gì mới trong phiên bản này', updateAction: 'Cập nhật', whatsNew: 'Có gì mới', whatsNewIn: 'Có gì mới trong', updateNow: 'Cập nhật ngay', later: 'Để sau', close: 'Đóng', downloading: 'Đang tải bản cập nhật', restartingForUpdate: 'Đang cài đặt và khởi động lại…', updateInstallFailed: 'Không thể cập nhật', updatedTo: 'Đã cập nhật lên', noReleaseNotes: 'Bản phát hành này chưa có ghi chú.', applyOnSave: 'Đã khôi phục mặc định trong biểu mẫu. Nhấn Lưu cài đặt để áp dụng.', switchLanguage: 'Switch to English', currentVersionLabel: 'đang dùng', workspace: 'Workspace', notice: 'THÔNG BÁO', noticeTitle: 'Thông báo', categories: 'DANH MỤC', manageCategories: 'Quản lý danh mục', addItem: 'Thêm mục', itemLocation: 'File, thư mục hoặc link', itemLocationPlaceholder: 'Dán URL http(s) hoặc chọn đường dẫn', multiSelectOn: 'Bật chọn nhiều mục', multiSelectOff: 'Tắt chọn nhiều mục',
 		nameDescription: 'TÊN / MÔ TẢ', category: 'DANH MỤC', path: 'ĐƯỜNG DẪN', actions: 'THAO TÁC', all: 'Tất cả', items: 'Các mục', searchPlaceholder: 'Tìm theo tên hoặc mô tả...',
 		history: 'Lịch sử', ahkIdle: 'AHK sẵn sàng', memory: 'Memory', preferences: 'TÙY CHỈNH ỨNG DỤNG', settings: 'Cài đặt', settingsSubtitle: 'Tùy chỉnh cách mở ứng dụng và giao diện.', open: 'Mở', edit: 'Sửa', delete: 'Xóa', addAction: 'Thêm', editAction: 'Sửa', deleteAction: 'Xóa', runAction: 'Chạy',
 		appHotkey: 'Phím tắt mở ứng dụng', desktopHotkeyHelp: 'Thiết lập tổ hợp phím trên shortcut Desktop.', keyCombination: 'Tổ hợp phím', appearance: 'Màu sắc giao diện', accentHelp: 'Chọn màu nhấn cho điều hướng và thao tác.',
@@ -21,10 +21,10 @@ const translations = {
 		ahkHelp: 'Chọn executable để chạy script AHK.', ahkExecutablePath: 'Đường dẫn AutoHotkey executable', chooseAhk: 'Chọn AHK', categoryDisplay: 'Hiển thị danh mục', categoryDisplayHelp: 'Chọn kiểu điều hướng danh mục.', displayMode: 'Kiểu hiển thị', paneMode: 'Pane bên trái', dropdownMode: 'Danh sách thả xuống',
 		resetApp: 'Đặt lại ứng dụng', resetHelp: 'Khôi phục cài đặt mặc định. Mục và danh mục không bị xóa.', resetSettings: 'Đặt lại cài đặt', confirmResetSettings: 'Khôi phục cài đặt mặc định? Danh sách script và dữ liệu sẽ được giữ nguyên.', saveSettings: 'Lưu cài đặt',
 		itemName: 'Tên mục', description: 'Mô tả', fileOrFolder: 'File hoặc thư mục', file: 'File', folder: 'Thư mục', cancel: 'Huỷ', save: 'Lưu', restoreDefaults: 'Khôi phục', categoryName: 'Tên danh mục mới', add: 'Thêm', activity: 'HOẠT ĐỘNG', timeFrame: 'Khoảng thời gian', last24h: '24 giờ qua', last7d: '7 ngày qua', last30d: '30 ngày qua', allTime: 'Tất cả',
-		ahkRunning: 'AHK đang chạy', ahkPaused: 'AHK tạm dừng', ahkError: 'AHK lỗi', ahkNotReady: 'AHK chưa sẵn sàng', ahkNotReadyTitle: 'AutoHotkey chưa sẵn sàng', ahkNotReadyHelp: 'Để chạy script AHK, hãy tải AutoHotkey mới nhất từ trang chủ rồi chọn file executable trong Cài đặt.', downloadAhk: 'Tải AutoHotkey', pause: 'Tạm dừng', resume: 'Tiếp tục', noHistory: 'Chưa có hoạt động trong khoảng thời gian này.', latestVersion: 'Bạn đang dùng phiên bản mới nhất', updateAvailable: 'Đã có phiên bản mới', updateFailed: 'Không thể kiểm tra cập nhật', settingsSaved: 'Đã lưu cài đặt.', selectItem: 'Chọn mục', selectAllItems: 'Chọn tất cả mục đang hiển thị', deleteSelectedItems: 'Xóa mục đã chọn', deleteSelectedCategories: 'Xóa danh mục đã chọn', selectAllCategories: 'Chọn tất cả danh mục', protectedAllCategory: 'Không thể xóa', selectedCount: 'đã chọn', confirmDeleteItems: 'Xóa các mục đã chọn khỏi danh sách? File gốc sẽ không bị xóa.', confirmDeleteCategories: 'Xóa các danh mục đã chọn?', doubleClickToRun: 'Nhấp đúp để chạy/mở',
+		ahkRunning: 'AHK đang chạy', ahkPaused: 'AHK tạm dừng', ahkError: 'AHK lỗi', ahkNotReady: 'AHK chưa sẵn sàng', ahkNotReadyTitle: 'AutoHotkey chưa sẵn sàng', ahkNotReadyHelp: 'Để chạy script AHK, hãy tải AutoHotkey mới nhất từ trang chủ rồi chọn file executable trong Cài đặt.', downloadAhk: 'Tải AutoHotkey', pause: 'Tạm dừng', resume: 'Tiếp tục', noHistory: 'Chưa có hoạt động trong khoảng thời gian này.', updateAvailable: 'Đã có phiên bản mới', updateFailed: 'Không thể kiểm tra cập nhật', settingsSaved: 'Đã lưu cài đặt.', selectItem: 'Chọn mục', selectAllItems: 'Chọn tất cả mục đang hiển thị', deleteSelectedItems: 'Xóa mục đã chọn', deleteSelectedCategories: 'Xóa danh mục đã chọn', selectAllCategories: 'Chọn tất cả danh mục', protectedAllCategory: 'Không thể xóa', selectedCount: 'đã chọn', confirmDeleteItems: 'Xóa các mục đã chọn khỏi danh sách? File gốc sẽ không bị xóa.', confirmDeleteCategories: 'Xóa các danh mục đã chọn?', doubleClickToRun: 'Nhấp đúp để chạy/mở',
 	},
 	en: {
-		checkNewVersion: 'Check for new version', checkingUpdates: 'Checking…', updateAvailableShort: 'New version', updateAction: 'Update', whatsNew: "What's new", whatsNewIn: "What's new in", updateNow: 'Update now', later: 'Later', close: 'Close', downloading: 'Downloading update', restartingForUpdate: 'Installing and restarting…', updateInstallFailed: 'Could not update', updatedTo: 'Updated to', noReleaseNotes: 'This release has no notes yet.', applyOnSave: 'Defaults restored in the form. Press Save settings to apply.', switchLanguage: 'Chuyển sang tiếng Việt', currentVersionLabel: 'current', workspace: 'Workspace', notice: 'NOTICE', noticeTitle: 'Notice', categories: 'CATEGORIES', manageCategories: 'Manage categories', addItem: 'Add item', itemLocation: 'File, folder, or link', itemLocationPlaceholder: 'Paste an HTTP(S) URL or choose a path', multiSelectOn: 'Enable multi-select', multiSelectOff: 'Disable multi-select',
+		checkingUpdates: 'Checking…', onLatestVersion: "You're on the latest version", newVersionAvailable: 'New version', checkFailedRetry: "Couldn't check — Retry", viewWhatsNew: "See what's new in this version", updateAction: 'Update', whatsNew: "What's new", whatsNewIn: "What's new in", updateNow: 'Update now', later: 'Later', close: 'Close', downloading: 'Downloading update', restartingForUpdate: 'Installing and restarting…', updateInstallFailed: 'Could not update', updatedTo: 'Updated to', noReleaseNotes: 'This release has no notes yet.', applyOnSave: 'Defaults restored in the form. Press Save settings to apply.', switchLanguage: 'Chuyển sang tiếng Việt', currentVersionLabel: 'current', workspace: 'Workspace', notice: 'NOTICE', noticeTitle: 'Notice', categories: 'CATEGORIES', manageCategories: 'Manage categories', addItem: 'Add item', itemLocation: 'File, folder, or link', itemLocationPlaceholder: 'Paste an HTTP(S) URL or choose a path', multiSelectOn: 'Enable multi-select', multiSelectOff: 'Disable multi-select',
 		nameDescription: 'NAME / DESCRIPTION', category: 'CATEGORY', path: 'PATH', actions: 'ACTIONS', all: 'All', items: 'Items', searchPlaceholder: 'Search by name or description...',
 		history: 'History', ahkIdle: 'AHK ready', memory: 'Memory', preferences: 'PREFERENCES', settings: 'Settings', settingsSubtitle: 'Configure app launch and appearance.', open: 'Open', edit: 'Edit', delete: 'Delete', addAction: 'Added', editAction: 'Edited', deleteAction: 'Removed', runAction: 'Opened/ran',
 		appHotkey: 'Application shortcut', desktopHotkeyHelp: 'Set the keyboard shortcut on the Desktop link.', keyCombination: 'Key combination', appearance: 'Appearance', accentHelp: 'Choose the accent used for navigation and actions.',
@@ -32,7 +32,7 @@ const translations = {
 		ahkHelp: 'Select the executable used to run AHK scripts.', ahkExecutablePath: 'AutoHotkey executable path', chooseAhk: 'Select AHK', categoryDisplay: 'Category display', categoryDisplayHelp: 'Choose how category navigation is shown.', displayMode: 'Display mode', paneMode: 'Left pane', dropdownMode: 'Dropdown list',
 		resetApp: 'Reset application', resetHelp: 'Restore default settings. Items and categories are kept.', resetSettings: 'Reset settings', confirmResetSettings: 'Restore default settings? Your scripts and data will be kept.', saveSettings: 'Save settings',
 		itemName: 'Item name', description: 'Description', fileOrFolder: 'File or folder', file: 'File', folder: 'Folder', cancel: 'Cancel', save: 'Save', restoreDefaults: 'Restore', categoryName: 'New category name', add: 'Add', activity: 'ACTIVITY', timeFrame: 'Time frame', last24h: 'Last 24 hours', last7d: 'Last 7 days', last30d: 'Last 30 days', allTime: 'All time',
-		ahkRunning: 'AHK running', ahkPaused: 'AHK paused', ahkError: 'AHK error', ahkNotReady: 'AHK not ready', ahkNotReadyTitle: 'AutoHotkey is not ready', ahkNotReadyHelp: 'To run an AHK script, download the latest AutoHotkey release from its homepage, then select the executable in Settings.', downloadAhk: 'Download AutoHotkey', pause: 'Pause', resume: 'Resume', noHistory: 'No activity in this time frame.', latestVersion: 'You are using the latest version', updateAvailable: 'A new version is available', updateFailed: 'Could not check for updates', settingsSaved: 'Settings saved.', selectItem: 'Select item', selectAllItems: 'Select all visible items', deleteSelectedItems: 'Delete selected items', deleteSelectedCategories: 'Delete selected categories', selectAllCategories: 'Select all categories', protectedAllCategory: 'Cannot be deleted', selectedCount: 'selected', confirmDeleteItems: 'Remove selected items from the list? Original files will not be deleted.', confirmDeleteCategories: 'Delete selected categories?', doubleClickToRun: 'Double-click to run/open',
+		ahkRunning: 'AHK running', ahkPaused: 'AHK paused', ahkError: 'AHK error', ahkNotReady: 'AHK not ready', ahkNotReadyTitle: 'AutoHotkey is not ready', ahkNotReadyHelp: 'To run an AHK script, download the latest AutoHotkey release from its homepage, then select the executable in Settings.', downloadAhk: 'Download AutoHotkey', pause: 'Pause', resume: 'Resume', noHistory: 'No activity in this time frame.', updateAvailable: 'A new version is available', updateFailed: 'Could not check for updates', settingsSaved: 'Settings saved.', selectItem: 'Select item', selectAllItems: 'Select all visible items', deleteSelectedItems: 'Delete selected items', deleteSelectedCategories: 'Delete selected categories', selectAllCategories: 'Select all categories', protectedAllCategory: 'Cannot be deleted', selectedCount: 'selected', confirmDeleteItems: 'Remove selected items from the list? Original files will not be deleted.', confirmDeleteCategories: 'Delete selected categories?', doubleClickToRun: 'Double-click to run/open',
 	},
 };
 const appApi = window.go?.main?.App;
@@ -47,6 +47,7 @@ const categoryDisplayInput = document.querySelector('#category-display-setting')
 const languageToggle = document.querySelector('#language-toggle');
 const whatsNewDialog = document.querySelector('#whats-new-dialog');
 const checkUpdatesButton = document.querySelector('#check-updates-button');
+const appInfoButton = document.querySelector('#app-info-button');
 const installUpdateButton = document.querySelector('#install-update-button');
 const categoryDropdown = document.querySelector('#category-dropdown');
 const itemContextMenu = document.querySelector('#item-context-menu');
@@ -69,6 +70,7 @@ let multiSelectMode = false;
 let contextMenuItem = null;
 let toastTimer;
 let latestUpdate = null;
+let updateState = 'checking';
 let appVersion = '';
 
 function t(key) {
@@ -806,19 +808,30 @@ async function refreshAHKStatus() {
 
 async function loadAppInfo() {
 	try {
-		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.2.0', author: 'Tam Truong' };
+		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.2.1', author: 'Tam Truong' };
 		appVersion = info.version;
 	} catch {
-		appVersion = '1.2.0';
+		appVersion = '1.2.1';
 	}
 	document.querySelector('#app-version').textContent = `v${appVersion}`;
 }
 
+// The second line under the app name shows whether this is the latest version.
 function renderUpdateButton() {
 	if (!checkUpdatesButton) return;
-	const available = Boolean(latestUpdate?.updateAvailable);
-	checkUpdatesButton.dataset.state = available ? 'available' : '';
-	checkUpdatesButton.textContent = available ? `${t('updateAvailableShort')} ${latestUpdate.latestVersion} — ${t('updateAction')}` : t('checkNewVersion');
+	if (appInfoButton) {
+		appInfoButton.title = t('viewWhatsNew');
+		appInfoButton.setAttribute('aria-label', `2T Launcher PRO v${appVersion} - Tam Truong. ${t('viewWhatsNew')}`);
+	}
+	checkUpdatesButton.dataset.state = updateState;
+	checkUpdatesButton.disabled = updateState === 'checking';
+	const labels = {
+		checking: t('checkingUpdates'),
+		latest: `✓ ${t('onLatestVersion')}`,
+		available: `${t('newVersionAvailable')} ${latestUpdate?.latestVersion || ''} — ${t('updateAction')}`,
+		error: t('checkFailedRetry'),
+	};
+	checkUpdatesButton.textContent = labels[updateState] || labels.checking;
 }
 
 async function checkForUpdates(automatic = false) {
@@ -826,19 +839,17 @@ async function checkForUpdates(automatic = false) {
 		openWhatsNew(latestUpdate, true);
 		return;
 	}
-	checkUpdatesButton.disabled = true;
-	if (!automatic) checkUpdatesButton.textContent = t('checkingUpdates');
+	updateState = 'checking';
+	renderUpdateButton();
 	try {
 		if (!appApi?.CheckForUpdates) throw new Error(currentSettings.language === 'en' ? 'Available in the desktop app.' : 'Chỉ khả dụng trong ứng dụng desktop.');
 		latestUpdate = await appApi.CheckForUpdates();
-		if (!automatic) {
-			if (latestUpdate.updateAvailable) openWhatsNew(latestUpdate, true);
-			else showToast(`${t('latestVersion')} (v${latestUpdate.currentVersion})`);
-		}
+		updateState = latestUpdate.updateAvailable ? 'available' : 'latest';
+		if (!automatic && latestUpdate.updateAvailable) openWhatsNew(latestUpdate, true);
 	} catch (error) {
+		updateState = 'error';
 		if (!automatic) showToast(`${t('updateFailed')}: ${error?.message || ''}`, true);
 	} finally {
-		checkUpdatesButton.disabled = false;
 		renderUpdateButton();
 	}
 }
@@ -933,6 +944,12 @@ async function showWhatsNewAfterUpdate() {
 		return;
 	}
 	if (!lastSeen || lastSeen === appVersion) return;
+	await showCurrentReleaseNotes();
+}
+
+// Shows the release notes of the running version (from the app name in the sidebar,
+// and once after an update).
+async function showCurrentReleaseNotes() {
 	let release = { version: `v${appVersion}`, notes: `${t('updatedTo')} v${appVersion}.` };
 	try {
 		if (appApi.GetReleaseNotes) release = await appApi.GetReleaseNotes();
@@ -1050,6 +1067,7 @@ document.querySelector('#browse-folder-button').addEventListener('click', browse
 document.querySelector('#browse-ahk-button').addEventListener('click', browseForAHK);
 document.querySelector('#reset-settings-button').addEventListener('click', resetSettings);
 checkUpdatesButton.addEventListener('click', () => checkForUpdates(false));
+appInfoButton.addEventListener('click', () => showCurrentReleaseNotes());
 installUpdateButton.addEventListener('click', installUpdate);
 window.runtime?.EventsOn?.('update:progress', (event) => {
 	if (event?.stage === 'downloading') document.querySelector('#update-progress').textContent = `${t('downloading')}… ${event.percent}%`;
