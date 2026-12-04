@@ -1,3 +1,6 @@
+/* The hidden attribute always wins over component display rules (e.g. flex buttons). */
+[hidden] { display: none !important; }
+
 :root {
   font-family: 'Segoe UI', sans-serif;
   color: var(--text);
@@ -150,7 +153,6 @@ button:disabled, input:disabled { cursor: default; }
 .breadcrumb strong { color: var(--text-strong); font-weight: 600; }
 .top-actions { display: flex; align-items: center; gap: 15px; }
 .category-dropdown { width: min(260px, 38vw); height: 33px; padding: 0 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-raised); color: var(--text-strong); font-size: 11px; }
-.category-dropdown[hidden] { display: none; }
 .header-theme-toggle { position: relative; display: inline-flex; width: 48px; height: 28px; cursor: pointer; }
 .header-theme-toggle input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .theme-toggle-track { display: flex; width: 48px; align-items: center; justify-content: space-between; padding: 0 6px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); color: #c17b13; font-size: 12px; }
@@ -211,7 +213,6 @@ kbd { padding: 2px 4px; border: 1px solid #e8edf3; border-radius: 4px; color: #9
 .item-path { overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .item-actions { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
 .item-context-menu { position: fixed; z-index: 20; display: grid; min-width: 150px; padding: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-raised); box-shadow: 0 8px 24px #0003; }
-.item-context-menu[hidden] { display: none; }
 .item-context-menu button { height: 32px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--text-strong); text-align: left; font-size: 11px; cursor: pointer; }
 .item-context-menu button:hover { background: var(--accent-soft); color: var(--accent); }
 .action-button { display: grid; width: 28px; height: 28px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; }
@@ -219,7 +220,6 @@ kbd { padding: 2px 4px; border: 1px solid #e8edf3; border-radius: 4px; color: #9
 .item-actions .action-button:first-child { color: var(--accent); }
 .item-actions .action-button:last-child:hover { color: #c13d3d; }
 .empty-state { display: flex; min-height: 0; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; padding: 20px 15px; text-align: center; }
-.empty-state[hidden] { display: none; }
 .empty-art { position: relative; width: 100px; height: 81px; margin-bottom: 16px; }
 .art-window { position: absolute; top: 13px; left: 20px; width: 59px; height: 48px; border: 1px solid #d8e7f9; border-radius: 9px; background: linear-gradient(150deg, #f2f8ff, #fff); box-shadow: 0 8px 20px #497fc30c; }
 .art-window::before { position: absolute; top: 10px; left: 9px; width: 13px; height: 13px; border-radius: 4px; background: #e3efff; content: ''; }
@@ -332,7 +332,6 @@ h3 { margin-bottom: 7px; font-family: 'Segoe UI', sans-serif; font-size: 13px; f
 .category-bulk-actions, .bulk-actions { display: flex; min-height: 35px; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 0; color: var(--muted); font-size: 10px; }
 .category-bulk-actions { margin-bottom: 9px; }
 .bulk-actions { justify-content: space-between; flex: 0 0 auto; }
-.bulk-actions[hidden] { display: none; }
 .category-manager-row { display: flex; min-height: 43px; align-items: center; gap: 10px; border-bottom: 1px solid var(--line); }
 .category-manager-row > strong { flex: 1; }
 .category-manager-row strong { overflow: hidden; color: var(--text-strong); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }

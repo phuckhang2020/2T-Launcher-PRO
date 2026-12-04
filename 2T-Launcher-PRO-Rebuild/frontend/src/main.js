@@ -71,6 +71,7 @@ let contextMenuItem = null;
 let toastTimer;
 let latestUpdate = null;
 let updateState = 'checking';
+let whatsNewState = null;
 let appVersion = '';
 
 function t(key) {
@@ -95,6 +96,8 @@ function applyLanguage() {
 	languageToggle.title = t('switchLanguage');
 	languageToggle.setAttribute('aria-label', t('switchLanguage'));
 	renderUpdateButton();
+	// Re-render an open "What's new" panel in the new language (not while an update is installing).
+	if (whatsNewDialog?.open && whatsNewState && !installUpdateButton.disabled) openWhatsNew(whatsNewState.release, whatsNewState.offerUpdate);
 	document.querySelector('#header-dark-mode').parentElement.title = currentSettings.language === 'en' ? 'Toggle light/dark appearance' : 'Chuyển giao diện sáng/tối';
 }
 
@@ -808,10 +811,10 @@ async function refreshAHKStatus() {
 
 async function loadAppInfo() {
 	try {
-		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.2.1', author: 'Tam Truong' };
+		const info = appApi?.GetAppInfo ? await appApi.GetAppInfo() : { version: '1.2.2', author: 'Tam Truong' };
 		appVersion = info.version;
 	} catch {
-		appVersion = '1.2.1';
+		appVersion = '1.2.2';
 	}
 	document.querySelector('#app-version').textContent = `v${appVersion}`;
 }
@@ -854,10 +857,20 @@ async function checkForUpdates(automatic = false) {
 	}
 }
 
+// Release notes list the English changes first, then a "### Tiếng Việt" section. Return the
+// part for the app language; notes without that section are shown as they are.
+function localizeReleaseNotes(text, language) {
+	const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+	const split = lines.findIndex((line) => /^#{1,6}\s+Tiếng Việt\s*$/i.test(line.trim()));
+	if (split < 0) return lines.join('\n');
+	const part = language === 'en' ? lines.slice(0, split) : lines.slice(split + 1);
+	return part.filter((line) => !/^#{1,6}\s+English\s*$/i.test(line.trim())).join('\n');
+}
+
 function renderReleaseNotes(text) {
 	const body = document.querySelector('#whats-new-body');
 	body.replaceChildren();
-	const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+	const lines = localizeReleaseNotes(text, currentSettings.language).split('\n');
 	let list = null;
 	const plain = (value) => value.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim();
 	for (const line of lines) {
@@ -902,6 +915,8 @@ function formatReleaseDate(value) {
 }
 
 function openWhatsNew(release, offerUpdate) {
+	offerUpdate = Boolean(offerUpdate && release.updateAvailable);
+	whatsNewState = { release, offerUpdate };
 	const version = release.latestVersion || release.version || `v${appVersion}`;
 	document.querySelector('#whats-new-title').textContent = `${t('whatsNewIn')} ${version}`;
 	document.querySelector('#whats-new-date').textContent = formatReleaseDate(release.publishedAt);
